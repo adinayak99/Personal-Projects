@@ -1,0 +1,188 @@
+(window.webpackJsonp_ember_auto_import_=window.webpackJsonp_ember_auto_import_||[]).push([[19,797],{1065:function(t,e,n){"use strict"
+n.d(e,"a",(function(){return r}))
+var i=n(1058)
+function r(t,e,n){let r,s
+return void 0===e||Array.isArray(e)?(s=t,n=e,r=[void 0]):(s=e,r=Array.isArray(t)?t:[t]),(t,e)=>{const a=t.constructor.prototype
+r.forEach(r=>{const o=Object(i.c)(t,r,s)
+o.read&&"object"==typeof o.read||(o.read={}),o.read.reader=a[e],n&&(o.read.source=(o.read.source||[]).concat(n))})}}},1075:function(t,e,n){"use strict"
+n.d(e,"a",(function(){return c}))
+var i=n(1059),r=n(1203)
+const s=Object.prototype.toString
+function a(t){const e="__accessorMetadata__"in t?Object(i.m)(t):t
+return function(...t){if(t.push(e),"number"==typeof t[2])throw new Error("Using @cast has parameter decorator is not supported since 4.16")
+return o.apply(this,t)}}function o(t,e,n,i){Object(r.b)(t,e).cast=i}function c(...t){if(3!==t.length||"string"!=typeof t[1])return 1===t.length&&"[object Function]"===s.call(t[0])?a(t[0]):1===t.length&&"string"==typeof t[0]?function(t){return(e,n)=>{Object(r.b)(e,t).cast=e[n]}}(t[0]):void 0}},1080:function(t,e,n){"use strict"
+n.d(e,"a",(function(){return O}))
+var i,r=n(1056),s=n(296),a=n(34),o=n(1058),c=n(1075),h=(n(524),n(1065)),l=n(1057),u=n(1062),m=n(1059),f=n(1091),x=n(861),p=n(1076),y=n(866)
+const b=[0,0]
+function d(t){return t&&("esri.geometry.SpatialReference"===t.declaredClass||null!=t.wkid)}let j=i=class extends f.a{static copy(t,e){e._set("x",t._get("x")),e._set("y",t._get("y")),e._set("z",t._get("z")),e._set("m",t._get("m"))
+const n=t._get("spatialReference")
+e._set("spatialReference",Object.isFrozen(n)?n:n.clone())}constructor(...t){super(...t),this.x=0,this.y=0,this.z=void 0,this.m=void 0,this.type="point"}normalizeCtorArgs(t,e,n,i,r){let a
+if(Array.isArray(t))a=t,r=e,t=a[0],e=a[1],n=a[2],i=a[3]
+else if(t&&"object"==typeof t){if(a=t,t=null!=a.x?a.x:a.longitude,e=null!=a.y?a.y:a.latitude,n=a.z,i=a.m,(r=a.spatialReference)&&"esri.geometry.SpatialReference"!==r.declaredClass&&(r=new x.default(r)),null!=a.longitude||null!=a.latitude)if(null==a.longitude)s.a.getLogger(this.declaredClass).warn(".longitude=","Latitude was defined without longitude")
+else if(null==a.latitude)s.a.getLogger(this.declaredClass).warn(".latitude=","Longitude was defined without latitude")
+else if(!a.declaredClass&&r&&r.isWebMercator){const n=Object(y.lngLatToXY)(a.longitude,a.latitude,b)
+t=n[0],e=n[1]}}else d(n)?(r=n,n=null):d(i)&&(r=i,i=null)
+const o={x:t,y:e}
+return null==o.x&&null!=o.y?s.a.getLogger(this.declaredClass).warn(".y=","Y coordinate was defined without an X coordinate"):null==o.y&&null!=o.x&&s.a.getLogger(this.declaredClass).warn(".x=","X coordinate was defined without a Y coordinate"),null!=r&&(o.spatialReference=r),null!=n&&(o.z=n),null!=i&&(o.m=i),o}get cache(){return this.commitProperty("x"),this.commitProperty("y"),this.commitProperty("z"),this.commitProperty("m"),this.commitProperty("spatialReference"),{}}get hasM(){return void 0!==this.m}set hasM(t){t!==(void 0!==this._get("m"))&&(this._set("m",t?0:void 0),this._set("hasM",t))}get hasZ(){return void 0!==this.z}set hasZ(t){t!==(void 0!==this._get("z"))&&(this._set("z",t?0:void 0),this._set("hasZ",t))}get latitude(){const{spatialReference:t,x:e,y:n}=this
+if(t){if(t.isWebMercator)return Object(y.xyToLngLat)(e,n,b)[1]
+if(t.isGeographic)return n}return null}set latitude(t){const{spatialReference:e,x:n}=this
+null!=t&&e&&(e.isWebMercator?this._set("y",Object(y.lngLatToXY)(n,t,b)[1]):e.isGeographic&&this._set("y",t),this._set("latitude",t))}get longitude(){const{x:t,y:e,spatialReference:n}=this
+if(n){if(n.isWebMercator)return Object(y.xyToLngLat)(t,e,b)[0]
+if(n.isGeographic)return t}return null}set longitude(t){const{y:e,spatialReference:n}=this
+null!=t&&n&&(n.isWebMercator?this._set("x",Object(y.lngLatToXY)(t,e,b)[0]):n.isGeographic&&this._set("x",t),this._set("longitude",t))}writeX(t,e,n){e[n]=isNaN(t)?"NaN":t}readX(t){return"string"==typeof t?NaN:t}clone(){const t=new i
+return t.x=this.x,t.y=this.y,t.z=this.z,t.m=this.m,t.spatialReference=this.spatialReference,t}copy(t){return i.copy(t,this),this}equals(t){if(Object(a.k)(t))return!1
+const{x:e,y:n,z:i,m:r,spatialReference:s}=this,{z:o,m:c}=t
+let{x:h,y:l,spatialReference:u}=t
+if(!s.equals(u))if(s.isWebMercator&&u.isWGS84)[h,l]=Object(y.lngLatToXY)(h,l),u=s
+else{if(!s.isWGS84||!u.isWebMercator)return!1;[h,l]=Object(y.xyToLngLat)(h,l),u=s}return e===h&&n===l&&i===o&&r===c&&s.wkid===u.wkid}offset(t,e,n){var i
+return this.x+=t,this.y+=e,null!=n&&(this.z=(null!=(i=this.z)?i:0)+n),this}normalize(){if(!this.spatialReference)return this
+const t=Object(p.e)(this.spatialReference)
+if(!t)return this
+let e=this.x
+const[n,i]=t.valid,r=2*i
+let s
+return e>i?(s=Math.ceil(Math.abs(e-i)/r),e-=s*r):e<n&&(s=Math.ceil(Math.abs(e-n)/r),e+=s*r),this._set("x",e),this}distance(t){return function(t,e){const n=t.x-e.x,i=t.y-e.y,r=t.hasZ&&e.hasZ?t.z-e.z:0
+return Math.sqrt(n*n+i*i+r*r)}(this,t)}toArray(){const t=this.hasZ,e=this.hasM
+return t&&e?[this.x,this.y,this.z,this.m]:t?[this.x,this.y,this.z]:e?[this.x,this.y,this.m]:[this.x,this.y]}toJSON(t){return this.write({},t)}}
+Object(r.a)([Object(o.b)({readOnly:!0})],j.prototype,"cache",null),Object(r.a)([Object(o.b)({type:Boolean,json:{read:!1,write:{enabled:!1,overridePolicy:null}}})],j.prototype,"hasM",null),Object(r.a)([Object(o.b)({type:Boolean,json:{read:!1,write:{enabled:!1,overridePolicy:null}}})],j.prototype,"hasZ",null),Object(r.a)([Object(o.b)({type:Number})],j.prototype,"latitude",null),Object(r.a)([Object(o.b)({type:Number})],j.prototype,"longitude",null),Object(r.a)([Object(o.b)({type:Number,json:{type:[Number,String],write:{isRequired:!0,allowNull:!0}}}),Object(c.a)(t=>isNaN(t)?t:Object(m.i)(t))],j.prototype,"x",void 0),Object(r.a)([Object(u.a)("x")],j.prototype,"writeX",null),Object(r.a)([Object(h.a)("x")],j.prototype,"readX",null),Object(r.a)([Object(o.b)({type:Number,json:{write:!0}})],j.prototype,"y",void 0),Object(r.a)([Object(o.b)({type:Number,json:{write:{overridePolicy(){return{enabled:this.hasZ}}}}})],j.prototype,"z",void 0),Object(r.a)([Object(o.b)({type:Number,json:{write:{overridePolicy(){return{enabled:this.hasM}}}}})],j.prototype,"m",void 0),j=i=Object(r.a)([Object(l.a)("esri.geometry.Point")],j),j.prototype.toJSON.isDefaultToJSON=!0
+const O=j},1091:function(t,e,n){"use strict"
+n.d(e,"a",(function(){return l}))
+var i=n(1056),r=n(1060),s=n(1058),a=(n(1059),n(524),n(1065)),o=n(1057),c=n(861)
+let h=class extends r.a{constructor(...t){super(...t),this.type=null,this.hasM=!1,this.hasZ=!1,this.spatialReference=c.default.WGS84}get cache(){return this.commitProperty("spatialReference"),{}}get extent(){return null}readSpatialReference(t,e){if(t instanceof c.default)return t
+if(null!=t){const n=new c.default
+return n.read(t,e),n}return t}clone(){return console.warn(".clone() is not implemented for "+this.declaredClass),null}clearCache(){this.notifyChange("cache")}getCacheValue(t){return this.cache[t]}setCacheValue(t,e){this.cache[t]=e}}
+Object(i.a)([Object(s.b)()],h.prototype,"type",void 0),Object(i.a)([Object(s.b)({readOnly:!0})],h.prototype,"cache",null),Object(i.a)([Object(s.b)({readOnly:!0})],h.prototype,"extent",null),Object(i.a)([Object(s.b)({type:Boolean,json:{write:{overridePolicy:t=>({enabled:t})}}})],h.prototype,"hasM",void 0),Object(i.a)([Object(s.b)({type:Boolean,json:{write:{overridePolicy:t=>({enabled:t})}}})],h.prototype,"hasZ",void 0),Object(i.a)([Object(s.b)({type:c.default,json:{write:!0},value:c.default.WGS84})],h.prototype,"spatialReference",void 0),Object(i.a)([Object(a.a)("spatialReference")],h.prototype,"readSpatialReference",null),h=Object(i.a)([Object(o.a)("esri.geometry.Geometry")],h)
+const l=h},1172:function(t,e,n){"use strict"
+n.d(e,"a",(function(){return c})),n.d(e,"b",(function(){return h})),n.d(e,"c",(function(){return o})),n.d(e,"d",(function(){return a})),n.d(e,"e",(function(){return s})),n.d(e,"f",(function(){return l})),n.d(e,"g",(function(){return u})),n.d(e,"h",(function(){return m}))
+var i=n(34)
+const r=[0,0]
+function s(t,e){return!!Object(i.l)(e)&&l(t,e.x,e.y,e.z)}function a(t,e){if(!e.points||e.points.length)return!1
+for(const n of e.points)if(!c(t,n))return!1
+return!0}function o(t,e){const{xmin:n,ymin:i,zmin:r,xmax:s,ymax:a,zmax:o}=e
+return t.hasZ&&e.hasZ?l(t,n,i,r)&&l(t,n,a,r)&&l(t,s,a,r)&&l(t,s,i,r)&&l(t,n,i,o)&&l(t,n,a,o)&&l(t,s,a,o)&&l(t,s,i,o):l(t,n,i)&&l(t,n,a)&&l(t,s,a)&&l(t,s,i)}function c(t,e){return l(t,e[0],e[1])}function h(t,e){return l(t,e[0],e[1],e[2])}function l(t,e,n,i){return e>=t.xmin&&e<=t.xmax&&n>=t.ymin&&n<=t.ymax&&(null==i||!t.hasZ||i>=t.zmin&&i<=t.zmax)}function u(t,e){return r[1]=e.y,r[0]=e.x,function(t,e){return m(t.rings,e)}(t,r)}function m(t,e){if(!t)return!1
+if(function(t){return!Array.isArray(t[0][0])}(t))return f(!1,t,e)
+let n=!1
+for(let i=0,r=t.length;i<r;i++)n=f(n,t[i],e)
+return n}function f(t,e,n){const[i,r]=n
+let s=t,a=0
+for(let t=0,n=e.length;t<n;t++){a++,a===n&&(a=0)
+const[o,c]=e[t],[h,l]=e[a];(c<r&&l>=r||l<r&&c>=r)&&o+(r-c)/(l-c)*(h-o)<i&&(s=!s)}return s}},1205:function(t,e,n){"use strict"
+n.d(e,"a",(function(){return s})),n.d(e,"b",(function(){return f})),n.d(e,"c",(function(){return j})),n.d(e,"d",(function(){return y})),n.d(e,"e",(function(){return d}))
+var i=n(1172)
+function r(t,e){return Object(i.e)(t,e)}function s(t,e){const n=t.hasZ&&e.hasZ
+let i,r,s
+if(t.xmin<=e.xmin){if(i=e.xmin,t.xmax<i)return!1}else if(i=t.xmin,e.xmax<i)return!1
+if(t.ymin<=e.ymin){if(r=e.ymin,t.ymax<r)return!1}else if(r=t.ymin,e.ymax<r)return!1
+if(n&&e.hasZ)if(t.zmin<=e.zmin){if(s=e.zmin,t.zmax<s)return!1}else if(s=t.zmin,e.zmax<s)return!1
+return!0}function a(t,e){const{points:n,hasZ:r}=e,s=r?i.b:i.a
+for(const e of n)if(s(t,e))return!0
+return!1}const o=[0,0],c=[0,0],h=[0,0],l=[0,0],u=[o,c,h,l],m=[[h,o],[o,c],[c,l],[l,h]]
+function f(t,e){return function(t,e){o[0]=t.xmin,o[1]=t.ymax,c[0]=t.xmax,c[1]=t.ymax,h[0]=t.xmin,h[1]=t.ymin,l[0]=t.xmax,l[1]=t.ymin
+for(const t of u)if(Object(i.h)(e,t))return!0
+for(const n of e){if(!n.length)continue
+let e=n[0]
+if(Object(i.a)(t,e))return!0
+for(let r=1;r<n.length;r++){const s=n[r]
+if(Object(i.a)(t,s)||b(e,s,m))return!0
+e=s}}return!1}(t,e.rings)}function x(t,e){o[0]=t.xmin,o[1]=t.ymax,c[0]=t.xmax,c[1]=t.ymax,h[0]=t.xmin,h[1]=t.ymin,l[0]=t.xmax,l[1]=t.ymin
+const n=e.paths
+for(const e of n){if(!n.length)continue
+let r=e[0]
+if(Object(i.a)(t,r))return!0
+for(let n=1;n<e.length;n++){const s=e[n]
+if(Object(i.a)(t,s)||b(r,s,m))return!0
+r=s}}return!1}const p=[0,0]
+function y(t){for(let e=0;e<t.length;e++){const n=t[e]
+for(let i=0;i<n.length-1;i++){const r=n[i],s=n[i+1]
+for(let n=e+1;n<t.length;n++)for(let e=0;e<t[n].length-1;e++){const i=t[n][e],a=t[n][e+1]
+if(d(r,s,i,a,p)&&!(p[0]===r[0]&&p[1]===r[1]||p[0]===i[0]&&p[1]===i[1]||p[0]===s[0]&&p[1]===s[1]||p[0]===a[0]&&p[1]===a[1]))return!0}}const i=n.length
+if(!(i<=4))for(let t=0;t<i-3;t++){let e=i-1
+0===t&&(e=i-2)
+const r=n[t],s=n[t+1]
+for(let i=t+2;i<e;i++){const t=n[i],e=n[i+1]
+if(d(r,s,t,e,p)&&!(p[0]===r[0]&&p[1]===r[1]||p[0]===t[0]&&p[1]===t[1]||p[0]===s[0]&&p[1]===s[1]||p[0]===e[0]&&p[1]===e[1]))return!0}}}return!1}function b(t,e,n){for(let i=0;i<n.length;i++)if(d(t,e,n[i][0],n[i][1]))return!0
+return!1}function d(t,e,n,i,r){const[s,a]=t,[o,c]=e,[h,l]=n,[u,m]=i,f=u-h,x=s-h,p=o-s,y=m-l,b=a-l,d=c-a,j=y*p-f*d
+if(0===j)return!1
+const O=(f*b-y*x)/j,g=(p*b-d*x)/j
+return O>=0&&O<=1&&g>=0&&g<=1&&(r&&(r[0]=s+O*(o-s),r[1]=a+O*(c-a)),!0)}function j(t){switch(t){case"esriGeometryEnvelope":case"extent":return s
+case"esriGeometryMultipoint":case"multipoint":return a
+case"esriGeometryPoint":case"point":return r
+case"esriGeometryPolygon":case"polygon":return f
+case"esriGeometryPolyline":case"polyline":return x}}},862:function(t,e,n){"use strict"
+n.r(e),n.d(e,"default",(function(){return d}))
+var i,r=n(1056),s=n(34),a=n(526),o=n(1058),c=(n(1059),n(524),n(1057)),h=n(1091),l=n(1080),u=n(861),m=n(1172),f=n(1205),x=n(1076),p=n(866)
+function y(t,e,n){return null==e?n:null==n?e:t(e,n)}let b=i=class extends h.a{constructor(...t){super(...t),this.type="extent",this.xmin=0,this.ymin=0,this.mmin=void 0,this.zmin=void 0,this.xmax=0,this.ymax=0,this.mmax=void 0,this.zmax=void 0}normalizeCtorArgs(t,e,n,i,r){return function(t){return t&&("esri.geometry.SpatialReference"===t.declaredClass||null!=t.wkid)}(t)?{spatialReference:t,xmin:0,ymin:0,xmax:0,ymax:0}:"object"==typeof t?(t.spatialReference=null==t.spatialReference?u.default.WGS84:t.spatialReference,t):{xmin:t,ymin:e,xmax:n,ymax:i,spatialReference:null!=r?r:u.default.WGS84}}static fromBounds(t,e){return new i({xmin:t[0],ymin:t[1],xmax:t[2],ymax:t[3],spatialReference:e})}static fromPoint(t){return new i({xmin:t.x,ymin:t.y,zmin:t.z,xmax:t.x,ymax:t.y,zmax:t.z,spatialReference:t.spatialReference})}get cache(){return this.commitProperty("xmin"),this.commitProperty("ymin"),this.commitProperty("zmin"),this.commitProperty("mmin"),this.commitProperty("xmax"),this.commitProperty("ymax"),this.commitProperty("zmax"),this.commitProperty("mmax"),this.commitProperty("spatialReference"),{}}get center(){const t=new l.a({x:.5*(this.xmin+this.xmax),y:.5*(this.ymin+this.ymax),spatialReference:this.spatialReference})
+return this.hasZ&&(t.z=.5*(this.zmin+this.zmax)),this.hasM&&(t.m=.5*(this.mmin+this.mmax)),t}get extent(){return this.clone()}get hasM(){return null!=this.mmin&&null!=this.mmax}get hasZ(){return null!=this.zmin&&null!=this.zmax}get height(){return Math.abs(this.ymax-this.ymin)}get width(){return Math.abs(this.xmax-this.xmin)}centerAt(t){const e=this.center
+return null!=t.z&&this.hasZ?this.offset(t.x-e.x,t.y-e.y,t.z-e.z):this.offset(t.x-e.x,t.y-e.y)}clone(){const t=new i
+return t.xmin=this.xmin,t.ymin=this.ymin,t.xmax=this.xmax,t.ymax=this.ymax,t.spatialReference=this.spatialReference,null!=this.zmin&&(t.zmin=this.zmin,t.zmax=this.zmax),null!=this.mmin&&(t.mmin=this.mmin,t.mmax=this.mmax),t}contains(t){if(!t)return!1
+const e=this.spatialReference,n=t.spatialReference
+return e&&n&&!e.equals(n)&&Object(p.canProject)(e,n)&&(t=e.isWebMercator?Object(p.geographicToWebMercator)(t):Object(p.webMercatorToGeographic)(t,!0)),"point"===t.type?Object(m.e)(this,t):"extent"===t.type&&Object(m.c)(this,t)}equals(t){if(this===t)return!0
+if(Object(s.k)(t))return!1
+const e=this.spatialReference,n=t.spatialReference
+return e&&n&&!e.equals(n)&&Object(p.canProject)(e,n)&&(t=e.isWebMercator?Object(p.geographicToWebMercator)(t):Object(p.webMercatorToGeographic)(t,!0)),this.xmin===t.xmin&&this.ymin===t.ymin&&this.zmin===t.zmin&&this.mmin===t.mmin&&this.xmax===t.xmax&&this.ymax===t.ymax&&this.zmax===t.zmax&&this.mmax===t.mmax}expand(t){const e=.5*(1-t),n=this.width*e,i=this.height*e
+if(this.xmin+=n,this.ymin+=i,this.xmax-=n,this.ymax-=i,this.hasZ){const t=(this.zmax-this.zmin)*e
+this.zmin+=t,this.zmax-=t}if(this.hasM){const t=(this.mmax-this.mmin)*e
+this.mmin+=t,this.mmax-=t}return this}intersects(t){if(Object(s.k)(t))return!1
+"mesh"===t.type&&(t=t.extent)
+const e=this.spatialReference,n=t.spatialReference
+return e&&n&&!Object(x.d)(e,n)&&Object(p.canProject)(e,n)&&(t=e.isWebMercator?Object(p.geographicToWebMercator)(t):Object(p.webMercatorToGeographic)(t,!0)),Object(f.c)(t.type)(this,t)}normalize(){const t=this._normalize(!1,!0)
+return Array.isArray(t)?t:[t]}offset(t,e,n){return this.xmin+=t,this.ymin+=e,this.xmax+=t,this.ymax+=e,null!=n&&(this.zmin+=n,this.zmax+=n),this}shiftCentralMeridian(){return this._normalize(!0)}union(t){return this===t||(this.xmin=Math.min(this.xmin,t.xmin),this.ymin=Math.min(this.ymin,t.ymin),this.xmax=Math.max(this.xmax,t.xmax),this.ymax=Math.max(this.ymax,t.ymax),(this.hasZ||t.hasZ)&&(this.zmin=y(Math.min,this.zmin,t.zmin),this.zmax=y(Math.max,this.zmax,t.zmax)),(this.hasM||t.hasM)&&(this.mmin=y(Math.min,this.mmin,t.mmin),this.mmax=y(Math.max,this.mmax,t.mmax))),this}intersection(t){return this===t?this:Object(s.k)(t)||!this.intersects(t)?null:(this.xmin=Math.max(this.xmin,t.xmin),this.ymin=Math.max(this.ymin,t.ymin),this.xmax=Math.min(this.xmax,t.xmax),this.ymax=Math.min(this.ymax,t.ymax),(this.hasZ||t.hasZ)&&(this.zmin=y(Math.max,this.zmin,t.zmin),this.zmax=y(Math.min,this.zmax,t.zmax)),(this.hasM||t.hasM)&&(this.mmin=y(Math.max,this.mmin,t.mmin),this.mmax=y(Math.min,this.mmax,t.mmax)),this)}toJSON(t){return this.write({},t)}_shiftCM(t=Object(x.e)(this.spatialReference)){if(!t||!this.spatialReference)return this
+const e=this.spatialReference,n=this._getCM(t)
+if(n){var i
+const r=e.isWebMercator?Object(p.webMercatorToGeographic)(n):n
+this.xmin-=n.x,this.xmax-=n.x,e.isWebMercator||(r.x=this._normalizeX(r.x,t).x),this.spatialReference=new u.default(Object(a.c)(null!=(i=e.isWGS84?t.altTemplate:null)?i:t.wkTemplate,{Central_Meridian:r.x}))}return this}_getCM(t){let e=null
+const[n,i]=t.valid,r=this.xmin,s=this.xmax
+return r>=n&&r<=i&&s>=n&&s<=i||(e=this.center),e}_normalize(t,e,n){const i=this.spatialReference
+if(!i)return this
+const r=null!=n?n:Object(x.e)(i)
+if(null==r)return this
+const s=this._getParts(r).map(t=>t.extent)
+if(s.length<2)return s[0]||this
+if(s.length>2)return t?this._shiftCM(r):this.set({xmin:r.valid[0],xmax:r.valid[1]})
+if(t)return this._shiftCM(r)
+if(e)return s
+let a=!0,o=!0
+return s.forEach(t=>{t.hasZ||(a=!1),t.hasM||(o=!1)}),{rings:s.map(t=>{const e=[[t.xmin,t.ymin],[t.xmin,t.ymax],[t.xmax,t.ymax],[t.xmax,t.ymin],[t.xmin,t.ymin]]
+if(a){const n=(t.zmax-t.zmin)/2
+for(let t=0;t<e.length;t++)e[t].push(n)}if(o){const n=(t.mmax-t.mmin)/2
+for(let t=0;t<e.length;t++)e[t].push(n)}return e}),hasZ:a,hasM:o,spatialReference:i}}_getParts(t){let e=this.cache._parts
+if(!e){e=[]
+const{ymin:n,ymax:r,spatialReference:s}=this,a=this.width,o=this.xmin,c=this.xmax
+let h
+t=t||Object(x.e)(s)
+const[l,u]=t.valid
+h=this._normalizeX(this.xmin,t)
+const m=h.x,f=h.frameId
+h=this._normalizeX(this.xmax,t)
+const p=h.x,y=h.frameId,b=m===p&&a>0
+if(a>2*u){const t=new i(o<c?m:p,n,u,r,s),a=new i(l,n,o<c?p:m,r,s),h=new i(0,n,u,r,s),x=new i(l,n,0,r,s),b=[],d=[]
+t.contains(h)&&b.push(f),t.contains(x)&&d.push(f),a.contains(h)&&b.push(y),a.contains(x)&&d.push(y)
+for(let t=f+1;t<y;t++)b.push(t),d.push(t)
+e.push({extent:t,frameIds:[f]},{extent:a,frameIds:[y]},{extent:h,frameIds:b},{extent:x,frameIds:d})}else m>p||b?e.push({extent:new i(m,n,u,r,s),frameIds:[f]},{extent:new i(l,n,p,r,s),frameIds:[y]}):e.push({extent:new i(m,n,p,r,s),frameIds:[f]})
+this.cache._parts=e}const n=this.hasZ,r=this.hasM
+if(n||r){const t={}
+n&&(t.zmin=this.zmin,t.zmax=this.zmax),r&&(t.mmin=this.mmin,t.mmax=this.mmax)
+for(let n=0;n<e.length;n++)e[n].extent.set(t)}return e}_normalizeX(t,e){const[n,i]=e.valid,r=2*i
+let s,a=0
+return t>i?(s=Math.ceil(Math.abs(t-i)/r),t-=s*r,a=s):t<n&&(s=Math.ceil(Math.abs(t-n)/r),t+=s*r,a=-s),{x:t,frameId:a}}}
+Object(r.a)([Object(o.b)({readOnly:!0})],b.prototype,"cache",null),Object(r.a)([Object(o.b)({readOnly:!0})],b.prototype,"center",null),Object(r.a)([Object(o.b)({readOnly:!0})],b.prototype,"extent",null),Object(r.a)([Object(o.b)({readOnly:!0,json:{write:{enabled:!1,overridePolicy:null}}})],b.prototype,"hasM",null),Object(r.a)([Object(o.b)({readOnly:!0,json:{write:{enabled:!1,overridePolicy:null}}})],b.prototype,"hasZ",null),Object(r.a)([Object(o.b)({readOnly:!0})],b.prototype,"height",null),Object(r.a)([Object(o.b)({readOnly:!0})],b.prototype,"width",null),Object(r.a)([Object(o.b)({type:Number,json:{type:[Number,String],write:{enabled:!0,allowNull:!0}}})],b.prototype,"xmin",void 0),Object(r.a)([Object(o.b)({type:Number,json:{write:!0}})],b.prototype,"ymin",void 0),Object(r.a)([Object(o.b)({type:Number,json:{origins:{"web-scene":{write:!1}},write:{overridePolicy(){return{enabled:this.hasM}}}}})],b.prototype,"mmin",void 0),Object(r.a)([Object(o.b)({type:Number,json:{origins:{"web-scene":{write:!1}},write:{overridePolicy(){return{enabled:this.hasZ}}}}})],b.prototype,"zmin",void 0),Object(r.a)([Object(o.b)({type:Number,json:{write:!0}})],b.prototype,"xmax",void 0),Object(r.a)([Object(o.b)({type:Number,json:{write:!0}})],b.prototype,"ymax",void 0),Object(r.a)([Object(o.b)({type:Number,json:{origins:{"web-scene":{write:!1}},write:{overridePolicy(){return{enabled:this.hasM}}}}})],b.prototype,"mmax",void 0),Object(r.a)([Object(o.b)({type:Number,json:{origins:{"web-scene":{write:!1}},write:{overridePolicy(){return{enabled:this.hasZ}}}}})],b.prototype,"zmax",void 0),b=i=Object(r.a)([Object(c.a)("esri.geometry.Extent")],b),b.prototype.toJSON.isDefaultToJSON=!0
+const d=b},866:function(t,e,n){"use strict"
+n.r(e),n.d(e,"canProject",(function(){return p})),n.d(e,"geographicToWebMercator",(function(){return j})),n.d(e,"lngLatToXY",(function(){return b})),n.d(e,"project",(function(){return y})),n.d(e,"webMercatorToGeographic",(function(){return O})),n.d(e,"x2lon",(function(){return l})),n.d(e,"xyToLngLat",(function(){return d})),n.d(e,"y2lat",(function(){return u}))
+var i=n(297),r=n(34),s=n(861),a=n(1144),o=n(1076)
+function c(t){return 57.29577951308232*t}function h(t){return.017453292519943*t}function l(t){return t/a.a.radius}function u(t){return Math.PI/2-2*Math.atan(Math.exp(-t/a.a.radius))}function m(t){return null!=t.wkid||null!=t.wkt}const f=[0,0]
+function x(t,e,n,i,r){const s=t,a=r
+if(a.spatialReference=n,"x"in s&&"x"in a)[a.x,a.y]=e(s.x,s.y,f,i)
+else if("xmin"in s&&"xmin"in a)[a.xmin,a.ymin]=e(s.xmin,s.ymin,f,i),[a.xmax,a.ymax]=e(s.xmax,s.ymax,f,i)
+else if("paths"in s&&"paths"in a||"rings"in s&&"rings"in a){const t="paths"in s?s.paths:s.rings,n=[]
+let r
+for(let s=0;s<t.length;s++){const a=t[s]
+r=[],n.push(r)
+for(let t=0;t<a.length;t++)r.push(e(a[t][0],a[t][1],[0,0],i)),a[t].length>2&&r[t].push(a[t][2]),a[t].length>3&&r[t].push(a[t][3])}"paths"in a?a.paths=n:a.rings=n}else if("points"in s&&"points"in a){const t=s.points,n=[]
+for(let r=0;r<t.length;r++)n[r]=e(t[r][0],t[r][1],[0,0],i),t[r].length>2&&n[r].push(t[r][2]),t[r].length>3&&n[r].push(t[r][3])
+a.points=n}return r}function p(t,e){const n=t&&(m(t)?t:t.spatialReference),i=e&&(m(e)?e:e.spatialReference)
+return!(t&&"type"in t&&"mesh"===t.type||e&&"type"in e&&"mesh"===e.type||!n||!i)&&(!!Object(o.d)(i,n)||Object(o.p)(i)&&Object(o.m)(n)||Object(o.p)(n)&&Object(o.m)(i))}function y(t,e){if(Object(r.k)(t))return null
+const n=t.spatialReference,a=e&&(m(e)?e:e.spatialReference)
+return p(n,a)?Object(o.d)(n,a)?Object(i.a)(t):Object(o.p)(a)?x(t,b,s.default.WebMercator,!1,Object(i.a)(t)):Object(o.m)(a)?x(t,d,s.default.WGS84,!1,Object(i.a)(t)):null:null}function b(t,e,n=[0,0]){e>89.99999?e=89.99999:e<-89.99999&&(e=-89.99999)
+const i=h(e)
+return n[0]=h(t)*a.a.radius,n[1]=a.a.halfSemiMajorAxis*Math.log((1+Math.sin(i))/(1-Math.sin(i))),n}function d(t,e,n=[0,0],i=!1){const r=c(t/a.a.radius)
+return n[0]=i?r:r-360*Math.floor((r+180)/360),n[1]=c(Math.PI/2-2*Math.atan(Math.exp(-e/a.a.radius))),n}function j(t,e=!1,n=Object(i.a)(t)){return x(t,b,s.default.WebMercator,e,n)}function O(t,e=!1,n=Object(i.a)(t)){return x(t,d,s.default.WGS84,e,n)}}}])

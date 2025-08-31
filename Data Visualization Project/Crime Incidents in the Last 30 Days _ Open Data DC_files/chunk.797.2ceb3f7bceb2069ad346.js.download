@@ -1,0 +1,20 @@
+(window.webpackJsonp_ember_auto_import_=window.webpackJsonp_ember_auto_import_||[]).push([[797],{866:function(n,t,e){"use strict"
+e.r(t),e.d(t,"canProject",(function(){return d})),e.d(t,"geographicToWebMercator",(function(){return j})),e.d(t,"lngLatToXY",(function(){return x})),e.d(t,"project",(function(){return m})),e.d(t,"webMercatorToGeographic",(function(){return M})),e.d(t,"x2lon",(function(){return f})),e.d(t,"xyToLngLat",(function(){return g})),e.d(t,"y2lat",(function(){return p}))
+var r=e(297),i=e(34),a=e(861),u=e(1144),o=e(1076)
+function c(n){return 57.29577951308232*n}function s(n){return.017453292519943*n}function f(n){return n/u.a.radius}function p(n){return Math.PI/2-2*Math.atan(Math.exp(-n/u.a.radius))}function l(n){return null!=n.wkid||null!=n.wkt}const h=[0,0]
+function b(n,t,e,r,i){const a=n,u=i
+if(u.spatialReference=e,"x"in a&&"x"in u)[u.x,u.y]=t(a.x,a.y,h,r)
+else if("xmin"in a&&"xmin"in u)[u.xmin,u.ymin]=t(a.xmin,a.ymin,h,r),[u.xmax,u.ymax]=t(a.xmax,a.ymax,h,r)
+else if("paths"in a&&"paths"in u||"rings"in a&&"rings"in u){const n="paths"in a?a.paths:a.rings,e=[]
+let i
+for(let a=0;a<n.length;a++){const u=n[a]
+i=[],e.push(i)
+for(let n=0;n<u.length;n++)i.push(t(u[n][0],u[n][1],[0,0],r)),u[n].length>2&&i[n].push(u[n][2]),u[n].length>3&&i[n].push(u[n][3])}"paths"in u?u.paths=e:u.rings=e}else if("points"in a&&"points"in u){const n=a.points,e=[]
+for(let i=0;i<n.length;i++)e[i]=t(n[i][0],n[i][1],[0,0],r),n[i].length>2&&e[i].push(n[i][2]),n[i].length>3&&e[i].push(n[i][3])
+u.points=e}return i}function d(n,t){const e=n&&(l(n)?n:n.spatialReference),r=t&&(l(t)?t:t.spatialReference)
+return!(n&&"type"in n&&"mesh"===n.type||t&&"type"in t&&"mesh"===t.type||!e||!r)&&(!!Object(o.d)(r,e)||Object(o.p)(r)&&Object(o.m)(e)||Object(o.p)(e)&&Object(o.m)(r))}function m(n,t){if(Object(i.k)(n))return null
+const e=n.spatialReference,u=t&&(l(t)?t:t.spatialReference)
+return d(e,u)?Object(o.d)(e,u)?Object(r.a)(n):Object(o.p)(u)?b(n,x,a.default.WebMercator,!1,Object(r.a)(n)):Object(o.m)(u)?b(n,g,a.default.WGS84,!1,Object(r.a)(n)):null:null}function x(n,t,e=[0,0]){t>89.99999?t=89.99999:t<-89.99999&&(t=-89.99999)
+const r=s(t)
+return e[0]=s(n)*u.a.radius,e[1]=u.a.halfSemiMajorAxis*Math.log((1+Math.sin(r))/(1-Math.sin(r))),e}function g(n,t,e=[0,0],r=!1){const i=c(n/u.a.radius)
+return e[0]=r?i:i-360*Math.floor((i+180)/360),e[1]=c(Math.PI/2-2*Math.atan(Math.exp(-t/u.a.radius))),e}function j(n,t=!1,e=Object(r.a)(n)){return b(n,x,a.default.WebMercator,t,e)}function M(n,t=!1,e=Object(r.a)(n)){return b(n,g,a.default.WGS84,t,e)}}}])
